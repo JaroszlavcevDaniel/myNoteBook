@@ -1,0 +1,32 @@
+<input [(ngModel)]="searchTerm" (input)="onSearch()" type="text"  placeholder="type here to search..." class="form-control">
+
+<div class="container">
+<!--  not done  -->
+<h3 class="p-1 m-2">Tasks I didn't do yet:</h3>
+<div *ngFor="let note of filteredNotes; let i = index">
+<ng-container *ngIf="note.status === false">
+    <div class="row bg-secondary m-1 col-lg-6 col-md-8 col-12 rounded-2">
+    <p class="m-1 text-light col-4 bg-dark rounded-2" > {{ note.text }} </p>
+     <button class="m-1 text-light col-4 bg-danger rounded-2" (click)="done(i)">not done yet 😞</button>
+        <button class="m-1 text-light col-1 bg-danger rounded-2" (click)="deleteNote(note.id)">X</button>
+
+</div>
+</ng-container>
+</div>
+<!--   done  -->
+
+<h3 class="p-1 m-2">Tasks I've already done: </h3>
+<div *ngFor="let note of filteredNotes; let i = index">
+<ng-container *ngIf="note.status === true">
+    <div class="row bg-secondary m-1 col-lg-6 col-md-8 col-12  rounded-2">
+    <button class="m-1 text-light col-4 bg-dark rounded-2" > {{ note.text }} </button>
+     <button class="m-1 text-light col-4 bg-success rounded-2" (click)="done(i)">already done 👍🏼</button>
+     <button class="m-1 text-light col-1 bg-danger rounded-2" (click)="deleteNote(note.id)">X</button>
+
+</div>
+</ng-container>
+</div>
+<!-- New note  -->
+
+<button routerLink="/new-note" class="btn btn-info fw-bolder fs-5 m-2 p-4">CREATE A NEW NOTE 🗒️</button>
+</div>

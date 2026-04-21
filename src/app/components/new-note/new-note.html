@@ -1,0 +1,14 @@
+<h4 class="m-2 p-2">New note creating!</h4>
+
+<form class="m-2 p-2" action="" (ngSubmit)="addNote()">
+    <label class="p-2" for="">Write here your task: </label>
+    <input type="text" name="text" required [(ngModel)]="newNote.text">
+
+    <button class="m-2 p-2 btn btn-dark" type="submit">Save</button>
+
+    <button class="m-2 p-2 btn btn-danger" type="reset">Reset</button>
+
+    <button class="m-2 p-2 btn btn-info" routerLink="/">⬅️ Back to the Notebook</button>
+
+
+</form>
